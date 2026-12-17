@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produk | ELVORA</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-js="produk" data-halaman="Produk">
+<main>
+  <div class="wadah">
+  <div class="judul"><small>⌂ Beranda › Semua Produk</small><h1>Semua Produk</h1><p>Temukan berbagai produk pilihan dengan kualitas terbaik di ELVORA.</p></div>
+  <div class="toko">
+    <form class="filter" id="filter" onsubmit="return false">
+      <h3 style="margin-bottom:18px">Filter</h3>
+      <fieldset id="pilihanKategori"><legend>Kategori</legend></fieldset>
+      <fieldset><legend>Rentang Harga</legend><span id="nilaiHarga"></span><input type="range" id="harga" min="0" max="10000000" step="50000" value="10000000"></fieldset>
+      <fieldset><legend>Rating</legend>
+        <label><input type="radio" name="rating" value="0" checked>Semua rating</label>
+        <label><input type="radio" name="rating" value="4.9">★ 4,9 ke atas</label>
+        <label><input type="radio" name="rating" value="4.8">★ 4,8 ke atas</label>
+        <label><input type="radio" name="rating" value="4.7">★ 4,7 ke atas</label>
+      </fieldset>
+    </form>
+    <div>
+      <div class="toolbar"><span id="jumlah"></span>
+        <input id="kata" type="search" placeholder="Cari produk..." style="padding:12px 16px;border:1px solid var(--garis);border-radius:12px">
+        <select id="urut" aria-label="Urutkan"><option value="terbaru">Terbaru</option><option value="murah">Harga terendah</option><option value="mahal">Harga tertinggi</option><option value="rating">Rating tertinggi</option></select></div>
+      <div class="grid" id="daftar" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
+    </div>
+  </div></div>
+</main>
+  <script src="js/script.js"></script>
+</body>
+</html>

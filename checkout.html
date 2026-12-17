@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | ELVORA</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-js="checkout" data-halaman="Checkout">
+<main>
+  <div class="wadah"><div class="judul"><small>⌂ Beranda › Checkout</small><h1>Checkout</h1><p>Lengkapi data pengiriman dan pembayaran.</p></div>
+  <div class="dua lebar">
+    <form class="kotak" id="formCheckout" novalidate>
+      <label>Nama penerima<input name="nama"><span class="error"></span></label>
+      <label>Nomor HP<input name="hp" placeholder="08xxxxxxxxxx"><span class="error"></span></label>
+      <label>Alamat lengkap<textarea name="alamat" rows="4"></textarea><span class="error"></span></label>
+      <label>Metode pembayaran<select name="bayar"><option value="">Pilih metode</option><option>BCA</option><option>BNI</option><option>BRI</option><option>Mandiri</option><option>GoPay</option><option value="COD">COD (Bayar di Tempat)</option></select><span class="error"></span></label>
+      <button class="btn isi">Bayar Sekarang</button>
+    </form>
+    <div class="kotak" id="ringkasan"></div>
+  </div></div>
+</main>
+  <script src="js/script.js"></script>
+</body>
+</html>
