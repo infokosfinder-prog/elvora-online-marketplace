@@ -17,20 +17,11 @@ const ikonKategori = {
   harian: '<svg class="ik-kategori" width="24" height="24" style="width:1.5em;height:1.5em;vertical-align:middle;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>'
 };
 
-const KATEGORI = [
-  ['Fashion & Aksesori', ikonKategori.fashion],
-  ['Elektronik', ikonKategori.elektronik],
-  ['Rumah & Dekorasi', ikonKategori.rumah],
-  ['Kecantikan & Perawatan', ikonKategori.kecantikan],
-  ['Gaya Hidup', ikonKategori.gaya],
-  ['Olahraga & Outdoor', ikonKategori.olahraga],
-  ['Ibu & Bayi', ikonKategori.bayi],
-  ['Dapur & Peralatan Masak', ikonKategori.dapur],
-  ['Buku & Alat Tulis', ikonKategori.buku],
-  ['Otomotif', ikonKategori.otomotif],
-  ['Hewan Peliharaan', ikonKategori.hewan],
-  ['Kebutuhan Sehari-hari', ikonKategori.harian]
-];
+const GAMBAR_KATEGORI = {
+  "Fashion & Aksesori": "gambar/fashion.png",
+  "Rumah & Dekorasi": "gambar/rumah.png",
+  "Kecantikan & Perawatan": "gambar/kecantikan.png"
+};
 
 // ===== Fungsi yang dipakai di semua halaman =====
 
