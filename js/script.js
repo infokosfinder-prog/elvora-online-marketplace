@@ -205,61 +205,6 @@ document.querySelectorAll(".tab button").forEach(tombol => {
 tampilkan("semua");
 
 
-// Slider banner hero
-(function () {
-  const banner = document.querySelector(".banner");
-  if (!banner) return;
-
-  // Isi gambar kategori di sini (opsional). Kalau kosong, dipakai emoji.
-  const GAMBAR_KATEGORI = {
-    // "Fashion & Aksesori": "gambar/fashion.jpg",
-  };
-
-  const kartu = ([nama, emoji]) => {
-    const jumlah = PRODUK.filter(p => p.kategori === nama).length;
-    const img = GAMBAR_KATEGORI[nama];
-    return `<a href="produk.html?kategori=${encodeURIComponent(nama)}">
-      <div class="foto">${img ? `<img src="${img}" alt="${nama}">` : `<span class="emoji">${emoji}</span>`}</div>
-      <h3>${nama}</h3><small>${jumlah.toLocaleString("id-ID")} Produk</small></a>`;
-  };
-
-  const slide = [banner.innerHTML];
-  const lain = KATEGORI.filter(k => !/Elektronik|Rumah/.test(k[0]));
-  for (let i = 0; i < 3; i++) {
-    const pasang = lain.slice(i * 2, i * 2 + 2);
-    if (pasang.length === 2) slide.push(pasang.map(kartu).join(""));
-  }
-  if (slide.length < 2) return;
-
-  const titik = document.createElement("div");
-  titik.className = "titik";
-  titik.innerHTML = slide.map((_, i) => `<button aria-label="Slide ${i + 1}"></button>`).join("");
-  banner.after(titik);
-  const tombol = [...titik.children];
-
-  let sekarang = 0, timer;
-  function pindah(i) {
-    banner.classList.add("pudar");
-    setTimeout(() => {
-      sekarang = i;
-      banner.innerHTML = slide[i];
-      tombol.forEach((t, n) => t.classList.toggle("aktif", n === i));
-      banner.classList.remove("pudar");
-    }, 350);
-  }
-  function mulai() {
-    clearInterval(timer);
-    timer = setInterval(() => pindah((sekarang + 1) % slide.length), 4000);
-  }
-  tombol.forEach((t, i) => t.onclick = () => { if (i !== sekarang) pindah(i); mulai(); });
-  banner.onmouseenter = () => clearInterval(timer);
-  banner.onmouseleave = mulai;
-
-  tombol[0].classList.add("aktif");
-  mulai();
-})();
-
-
 // Avatar pengulas di rating hero
 (function () {
   const rating = document.querySelector(".hero .rating");
