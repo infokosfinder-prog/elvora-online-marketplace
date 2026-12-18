@@ -2,10 +2,34 @@
 // Produk tidak ditulis di sini: admin menambahkannya lewat admin.html, lalu tersimpan di localStorage.
 let PRODUK = [];
 try { PRODUK = JSON.parse(localStorage.getItem("produk")) || []; } catch (e) {}
+const ikonKategori = {
+  fashion: '<svg class="ik-kategori" width="24" height="24" style="width:1.5em;height:1.5em;vertical-align:middle;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4 4 6 2.5 11l4 1.5L8 9v11h8V9l1.5 3.5 4-1.5L20 6l-4-2-2 2h-4L8 4Z"/></svg>',
+  elektronik: '<svg class="ik-kategori" width="24" height="24" style="width:1.5em;height:1.5em;vertical-align:middle;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M8 11h8M8 15h5"/></svg>',
+  rumah: '<svg class="ik-kategori" width="24" height="24" style="width:1.5em;height:1.5em;vertical-align:middle;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8v9H3v-9Z"/><path d="M9 20v-6h6v6M3 11h18"/></svg>',
+  kecantikan: '<svg class="ik-kategori" width="24" height="24" style="width:1.5em;height:1.5em;vertical-align:middle;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v3H9zM8 6h8l1 15H7L8 6Z"/><path d="M10 10h4M10 14h4"/></svg>',
+  gaya: '<svg class="ik-kategori" width="24" height="24" style="width:1.5em;height:1.5em;vertical-align:middle;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></svg>',
+  olahraga: '<svg class="ik-kategori" width="24" height="24" style="width:1.5em;height:1.5em;vertical-align:middle;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 15 6-6 4 4 3-3 5 5-6 6H9l-6-6Z"/><path d="m9 9 3-3 4 4M3 15l6 6"/></svg>',
+  bayi: '<svg class="ik-kategori" width="24" height="24" style="width:1.5em;height:1.5em;vertical-align:middle;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V5a3 3 0 0 1 6 0v3M9 13h.01M15 13h.01M10 16c1.2 1 2.8 1 4 0"/></svg>',
+  dapur: '<svg class="ik-kategori" width="24" height="24" style="width:1.5em;height:1.5em;vertical-align:middle;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v9H4zM2 7h20M7 7V4h10v3M8 13v3M12 13v3M16 13v3"/></svg>',
+  buku: '<svg class="ik-kategori" width="24" height="24" style="width:1.5em;height:1.5em;vertical-align:middle;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H4z"/><path d="M20 4h-3a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h3z"/></svg>',
+  otomotif: '<svg class="ik-kategori" width="24" height="24" style="width:1.5em;height:1.5em;vertical-align:middle;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 11 2-5h10l2 5 2 2v5H3v-5l2-2Z"/><path d="M7 11h10M6 18v2M18 18v2"/><circle cx="7" cy="15" r="1"/><circle cx="17" cy="15" r="1"/></svg>',
+  hewan: '<svg class="ik-kategori" width="24" height="24" style="width:1.5em;height:1.5em;vertical-align:middle;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10 5 5l5 2h4l5-2-2 5c2 1.5 3 3.5 3 6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4c0-2.5 1-4.5 3-6Z"/><path d="M9 14h.01M15 14h.01M10 17h4"/></svg>',
+  harian: '<svg class="ik-kategori" width="24" height="24" style="width:1.5em;height:1.5em;vertical-align:middle;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>'
+};
+
 const KATEGORI = [
-  ["Fashion & Aksesori","👕"],["Elektronik","🎧"],["Rumah & Dekorasi","🛋️"],["Kecantikan & Perawatan","🧴"],
-  ["Gaya Hidup","⌚"],["Olahraga & Outdoor","👟"],["Ibu & Bayi","🍼"],["Dapur & Peralatan Masak","🍲"],
-  ["Buku & Alat Tulis","📚"],["Otomotif","🚗"],["Hewan Peliharaan","🐈"],["Kebutuhan Sehari-hari","🛒"]
+  ['Fashion & Aksesori', ikonKategori.fashion],
+  ['Elektronik', ikonKategori.elektronik],
+  ['Rumah & Dekorasi', ikonKategori.rumah],
+  ['Kecantikan & Perawatan', ikonKategori.kecantikan],
+  ['Gaya Hidup', ikonKategori.gaya],
+  ['Olahraga & Outdoor', ikonKategori.olahraga],
+  ['Ibu & Bayi', ikonKategori.bayi],
+  ['Dapur & Peralatan Masak', ikonKategori.dapur],
+  ['Buku & Alat Tulis', ikonKategori.buku],
+  ['Otomotif', ikonKategori.otomotif],
+  ['Hewan Peliharaan', ikonKategori.hewan],
+  ['Kebutuhan Sehari-hari', ikonKategori.harian]
 ];
 
 // ===== Fungsi yang dipakai di semua halaman =====
