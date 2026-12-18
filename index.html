@@ -5,58 +5,205 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Beranda | ELVORA</title>
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body data-js="beranda" data-halaman="Beranda">
+
 <main>
-  <section class="hero"><div class="wadah">
-    <div>
-      <span class="label"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 11V6a3 3 0 0 1 6 0v5"/></svg>Marketplace Serba Ada</span>
-      <h1>Temukan Berbagai<br>Kebutuhan Anda<br>di <b>ELVORA</b></h1>
-      <p>Platform belanja online dengan beragam pilihan produk, mulai dari fashion, elektronik, hingga perlengkapan rumah.</p>
-      <div class="aksi"><a class="btn isi" href="#unggulanBagian">Belanja Sekarang →</a><a class="btn" href="produk.html">Lihat Semua Produk</a></div>
-      <div class="rating"><b>4,9/5</b><small>Berdasarkan 12.450+ ulasan</small></div>
-    </div>
 
-    <div class="banner">
-      <a href="produk.html?kategori=Rumah%20%26%20Dekorasi">
-        <div class="foto">
-          <img src="gambar/rumah.png" alt="Rumah dan Dekorasi">
+  <!-- HERO / BANNER UTAMA -->
+  <section class="hero">
+    <div class="wadah">
+
+      <div>
+        <span class="label">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M5 8h14l-1 13H6L5 8z"/>
+            <path d="M9 11V6a3 3 0 0 1 6 0v5"/>
+          </svg>
+          Marketplace Serba Ada
+        </span>
+
+        <h1>
+          Temukan Berbagai<br>
+          Kebutuhan Anda<br>
+          di <b>ELVORA</b>
+        </h1>
+
+        <p>
+          Platform belanja online dengan beragam pilihan produk,
+          mulai dari fashion, elektronik, hingga perlengkapan rumah.
+        </p>
+
+        <div class="aksi">
+          <a class="btn isi" href="#unggulanBagian">
+            Belanja Sekarang →
+          </a>
+
+          <a class="btn" href="produk.html">
+            Lihat Semua Produk
+          </a>
         </div>
-        <h3>Rumah &amp; Dekorasi</h3>
-        <small>Produk Rumah Tangga</small>
-      </a>
 
-      <a href="produk.html?kategori=Fashion%20%26%20Aksesori">
-        <div class="foto">
-          <img src="gambar/fashion.png" alt="Fashion dan Aksesori">
+        <div class="rating">
+          <b>4,9/5</b>
+          <small>Berdasarkan 12.450+ ulasan</small>
         </div>
-        <h3>Fashion &amp; Aksesori</h3>
-        <small>Produk Fashion</small>
-      </a>
-    </div>
-  </div></section>
+      </div>
 
+      <!-- BANNER STATIS, TANPA SLIDER -->
+      <div class="banner">
+
+        <!-- KATEGORI RUMAH -->
+        <a href="produk.html?kategori=Rumah%20%26%20Dekorasi">
+          <div class="foto">
+            <img
+              src="gambar/ruangtamu.jpeg"
+              alt="Rumah dan Dekorasi"
+              onerror="this.onerror=null;this.src='gambar/gambar2.png';"
+            >
+          </div>
+
+          <h3>Rumah &amp; Dekorasi</h3>
+          <small>Produk Rumah Tangga</small>
+        </a>
+
+        <!-- KATEGORI FASHION -->
+        <a href="produk.html?kategori=Fashion%20%26%20Aksesori">
+          <div class="foto">
+            <img
+              src="gambar/gambar1.png"
+              alt="Fashion dan Aksesori"
+            >
+          </div>
+
+          <h3>Fashion &amp; Aksesori</h3>
+          <small>Produk Fashion</small>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- KEUNGGULAN ELVORA -->
   <section class="wadah unggul">
-    <div><i><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></i><span><b>Gratis Ongkir</b><small>Minimal belanja Rp200.000</small></span></div>
-    <div><i><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8 12l3 3 5-6"/></svg></i><span><b>Pembayaran Aman</b><small>Transaksi 100% terjamin</small></span></div>
-    <div><i><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2M4 14h4v6H4zM16 14h4v6h-4z"/></svg></i><span><b>Layanan 24 Jam</b><small>Siap membantu kapan saja</small></span></div>
-    <div><i><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></i><span><b>Produk Terpercaya</b><small>Kualitas asli &amp; bergaransi</small></span></div>
+
+    <div>
+      <i>
+        <svg class="ik" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 6h12v11H2zM14 10h4l4 4v3h-8"/>
+          <circle cx="6" cy="18" r="2"/>
+          <circle cx="18" cy="18" r="2"/>
+        </svg>
+      </i>
+
+      <span>
+        <b>Gratis Ongkir</b>
+        <small>Minimal belanja Rp200.000</small>
+      </span>
+    </div>
+
+    <div>
+      <i>
+        <svg class="ik" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8 12l3 3 5-6"/>
+        </svg>
+      </i>
+
+      <span>
+        <b>Pembayaran Aman</b>
+        <small>Transaksi 100% terjamin</small>
+      </span>
+    </div>
+
+    <div>
+      <i>
+        <svg class="ik" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 14v-2a8 8 0 0116 0v2M4 14h4v6H4zM16 14h4v6h-4z"/>
+        </svg>
+      </i>
+
+      <span>
+        <b>Layanan 24 Jam</b>
+        <small>Siap membantu kapan saja</small>
+      </span>
+    </div>
+
+    <div>
+      <i>
+        <svg class="ik" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="9" r="6"/>
+          <path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>
+        </svg>
+      </i>
+
+      <span>
+        <b>Produk Terpercaya</b>
+        <small>Kualitas asli &amp; bergaransi</small>
+      </span>
+    </div>
+
   </section>
 
+
+  <!-- KATEGORI PRODUK -->
   <section class="wadah">
-    <div class="kepala"><h2>Pilih Kategori</h2><a href="kategori.html"><b>Lihat Semua Kategori →</b></a></div>
+
+    <div class="kepala">
+      <h2>Pilih Kategori</h2>
+
+      <a href="kategori.html">
+        <b>Lihat Semua Kategori →</b>
+      </a>
+    </div>
+
     <div class="kategori" id="kategori"></div>
+
   </section>
 
+
+  <!-- PRODUK UNGGULAN -->
   <section class="wadah" id="unggulanBagian">
-    <div class="tengah"><small>— Koleksi Pilihan ELVORA —</small><h2>Produk Unggulan</h2></div>
-    <div class="tab"><button class="aktif" data-tab="semua">Semua Produk</button><button data-tab="terbaru">Produk Terbaru</button><button data-tab="terlaris">Terlaris</button></div>
+
+    <div class="tengah">
+      <small>— Koleksi Pilihan ELVORA —</small>
+      <h2>Produk Unggulan</h2>
+    </div>
+
+    <div class="tab">
+      <button class="aktif" data-tab="semua">
+        Semua Produk
+      </button>
+
+      <button data-tab="terbaru">
+        Produk Terbaru
+      </button>
+
+      <button data-tab="terlaris">
+        Terlaris
+      </button>
+    </div>
+
     <div class="grid" id="unggulan"></div>
-    <p style="text-align:center;margin-top:36px"><a class="btn" href="produk.html">Lihat Semua Produk →</a></p>
+
+    <p style="text-align:center;margin-top:36px">
+      <a class="btn" href="produk.html">
+        Lihat Semua Produk →
+      </a>
+    </p>
+
   </section>
+
 </main>
+
 <script src="js/script.js"></script>
+
 </body>
 </html>
